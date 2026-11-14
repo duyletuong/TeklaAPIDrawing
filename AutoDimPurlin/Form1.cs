@@ -633,8 +633,6 @@ namespace AutoDimPurlin
             {
                 MacroBuilder macroBuilder = new MacroBuilder();
                 macroBuilder.Callback("acmd_place_drawing_views", "", "View_10 window_1");
-                macroBuilder.ValueChange("view_dial", "gr_view_size_mode", "1");
-                macroBuilder.PushButton("view_modify", "view_dial");
                 macroBuilder.Run();
             }
         }
