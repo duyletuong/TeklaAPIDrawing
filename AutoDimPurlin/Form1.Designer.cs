@@ -36,7 +36,7 @@
             // 
             // btnRun
             // 
-            this.btnRun.Location = new System.Drawing.Point(161, 221);
+            this.btnRun.Location = new System.Drawing.Point(193, 221);
             this.btnRun.Name = "btnRun";
             this.btnRun.Size = new System.Drawing.Size(110, 44);
             this.btnRun.TabIndex = 0;
@@ -46,7 +46,7 @@
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(293, 221);
+            this.button1.Location = new System.Drawing.Point(309, 221);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(110, 44);
             this.button1.TabIndex = 1;

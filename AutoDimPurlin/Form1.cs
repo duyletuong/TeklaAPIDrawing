@@ -52,14 +52,14 @@ namespace AutoDimPurlin
                 return;
             }
 
-            CreateDimension(activeDrawing);
+            CreateDimension((AssemblyDrawing)activeDrawing);
 
             ////trả workplane về lại cho người dùng
             workPlaneHandler.SetCurrentTransformationPlane(current);
             model.CommitChanges();
         }
 
-        private void CreateDimension(Drawing drawing)
+        private void CreateDimension(AssemblyDrawing drawing)
         {
             ContainerView containerView = drawing.GetSheet();
             // lấy các view có trong khung bản vẽ
@@ -87,7 +87,43 @@ namespace AutoDimPurlin
             //ArrangeView(drawing);
         }
 
-        private void XuLiFrontView(TSD.View view, Drawing activeDrawing)
+        private void XuLiFrontView(TSD.View view, AssemblyDrawing activeDrawing)
+        {
+            Assembly assembly = new Model().SelectModelObject( activeDrawing.AssemblyIdentifier) as Assembly;
+
+            TSM.Part mainPart = assembly.GetMainPart() as TSM.Part;
+
+            string profileType = string.Empty;
+            mainPart.GetReportProperty("PROFILE_TYPE", ref profileType);
+
+            if (profileType == "I")
+            {
+                DimDamI(view, activeDrawing, mainPart);
+            }
+            else if (profileType == "Z" || profileType == "C" || profileType == "U")
+            {
+                DimXaGo(view, activeDrawing);
+            }
+        }
+
+        private void DimDamI(TSD.View view, AssemblyDrawing activeDrawing, TSM.Part mainPart) 
+        {
+            DeleteOldDim(view);
+
+            // auto cutpart
+            AutoShortening(view, activeDrawing);
+
+            AssemblyMember assemblyMember = new AssemblyMember(mainPart.GetAssembly(), view);
+
+            DimensionInfoCompute dimensionInfoCompute = new DimensionInfoCompute(assemblyMember);
+
+            DimensionCreator dimensionCreator = new DimensionCreator(view);
+
+            dimensionCreator.CreateDim(dimensionInfoCompute.GetUpDimInfo());
+               
+        }
+
+        private void DimXaGo(TSD.View view, AssemblyDrawing activeDrawing)
         {
             //xoa dim cu
             DeleteOldDim(view);
@@ -684,7 +720,7 @@ namespace AutoDimPurlin
 
             while (drawingEnum.MoveNext())
             {
-                if (drawingEnum.Current is Drawing drawing)
+                if (drawingEnum.Current is AssemblyDrawing drawing)
                 {
                     drawingHandler.SetActiveDrawing(drawing);
                     CreateDimension(drawing);
